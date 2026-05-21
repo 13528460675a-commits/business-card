@@ -3,132 +3,196 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>蒋志伟 - HONG CHUAN包装制品有限公司</title>
+<title>蒋志伟 - HONG CHUAN 包装制品有限公司</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
-    background: linear-gradient(135deg, #e8f0fe 0%, #d4e4fc 100%);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-  }
-
-  .card {
-    background: #fff;
-    border-radius: 16px;
-    box-shadow: 0 8px 40px rgba(0, 80, 160, 0.12);
-    max-width: 640px;
-    width: 100%;
-    overflow: hidden;
-  }
-
-  .card-header {
-    background: linear-gradient(135deg, #1a5fb4 0%, #3584e4 100%);
-    padding: 40px 44px 36px;
-    color: #fff;
-  }
-
-  .name {
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 6px;
-  }
-
-  .title {
-    font-size: 15px;
-    opacity: 0.9;
-    font-weight: 400;
-    letter-spacing: 1px;
-  }
-
-  .card-body {
-    padding: 36px 44px 40px;
-  }
-
-  .company-name {
-    font-size: 18px;
-    font-weight: 600;
-    color: #1a5fb4;
-    margin-bottom: 28px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid #eef3f9;
-  }
-
-  .info-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  .info-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    font-size: 14px;
-    color: #333;
+    background: #f0f4f8;
+    color: #2c3e50;
     line-height: 1.6;
   }
 
-  .info-label {
-    flex-shrink: 0;
-    width: 48px;
-    color: #8a9bb5;
-    font-size: 13px;
+  .container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
   }
 
-  .info-value {
+  /* ===== 头部名片 ===== */
+  .header-card {
+    background: linear-gradient(135deg, #1a5fb4 0%, #2980b9 50%, #3584e4 100%);
+    border-radius: 16px;
+    padding: 40px 36px;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 24px rgba(26, 95, 180, 0.25);
+  }
+
+  .header-card .name {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+
+  .header-card .title {
+    font-size: 16px;
+    opacity: 0.9;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .header-card .company {
+    font-size: 15px;
+    opacity: 0.85;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.25);
+    letter-spacing: 1px;
+  }
+
+  /* ===== 通用卡片 ===== */
+  .card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .card h2 {
+    font-size: 18px;
+    color: #1a5fb4;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e8f0fe;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card h2 .dot {
+    width: 8px;
+    height: 8px;
+    background: #1a5fb4;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ===== 联系方式 + 二维码 ===== */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .contact-info .info-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f3f7;
+    font-size: 14px;
+  }
+
+  .info-row .label {
+    color: #8a9bb5;
+    font-size: 13px;
+    width: 44px;
+    flex-shrink: 0;
+  }
+
+  .info-row .value {
     color: #2c3e50;
   }
 
-  .info-value a {
+  .info-row a {
     color: #1a5fb4;
     text-decoration: none;
   }
 
-  .info-value a:hover {
-    text-decoration: underline;
-  }
-
-  .card-footer {
-    background: #f8fafd;
-    padding: 16px 44px;
+  .contact-qrs {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: 16px;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
+    justify-content: center;
   }
 
-  .qr-section {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 13px;
-    color: #7a8fa5;
+  .qr-item {
+    text-align: center;
   }
 
-  .qr-code {
-    width: 80px;
-    height: 80px;
+  .qr-item img {
+    width: 100px;
+    height: 100px;
+    border: 2px solid #eef3f9;
+    border-radius: 10px;
     background: #fff;
-    border: 2px solid #e8edf4;
-    border-radius: 8px;
+  }
+
+  .qr-item p {
+    font-size: 12px;
+    color: #7a8fa5;
+    margin-top: 6px;
+  }
+
+  /* ===== 标签组 ===== */
+  .tag-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .tag {
+    background: #e8f0fe;
+    color: #1a5fb4;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .tag.highlight {
+    background: #1a5fb4;
+    color: #fff;
+  }
+
+  /* ===== 公司简介 ===== */
+  .intro-text {
+    font-size: 14px;
+    color: #4a5568;
+    line-height: 1.8;
+  }
+
+  /* ===== 底部承诺 ===== */
+  .commit {
+    text-align: center;
+    padding: 24px 32px;
+  }
+
+  .commit .slogan {
+    font-size: 16px;
+    color: #1a5fb4;
+    font-weight: 600;
+    letter-spacing: 2px;
   }
 
   .vcard-btn {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
     background: #1a5fb4;
     color: #fff;
     border: none;
-    padding: 10px 28px;
-    border-radius: 8px;
-    font-size: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 15px;
     cursor: pointer;
+    letter-spacing: 2px;
     transition: background 0.2s;
     font-family: inherit;
   }
@@ -137,70 +201,149 @@
     background: #1557a0;
   }
 
-  @media (max-width: 480px) {
-    .card-header { padding: 28px 24px 26px; }
-    .card-body { padding: 24px 24px 28px; }
-    .card-footer { padding: 14px 24px; flex-direction: column; align-items: flex-start; }
-    .name { font-size: 24px; }
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: #a0b4c8;
+    padding: 16px;
+  }
+
+  @media (max-width: 500px) {
+    .container { padding: 12px; }
+    .header-card { padding: 28px 20px; }
+    .header-card .name { font-size: 24px; }
+    .card { padding: 20px 18px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-qrs { flex-direction: row; justify-content: space-around; }
   }
 </style>
 </head>
 <body>
 
-<div class="card">
-  <div class="card-header">
-    <h1 class="name">蒋志伟</h1>
-    <p class="title">总经理 / 越南负责人</p>
+<div class="container">
+
+  <!-- ===== 头部 ===== -->
+  <div class="header-card">
+    <div class="name">蒋志伟</div>
+    <div class="title">总经理 / 越南负责人</div>
+    <div class="company">HONG CHUAN 包装制品有限公司</div>
   </div>
 
-  <div class="card-body">
-    <p class="company-name">HONG CHUAN 包装制品有限公司</p>
-
-    <ul class="info-list">
-      <li class="info-item">
-        <span class="info-label">地址</span>
-        <span class="info-value">T13/17M, Tổ 13, Khu phố Bình Thuận 2,<br>Phường Thuận Giao, Thành phố Hồ Chí Minh, Việt Nam</span>
-      </li>
-      <li class="info-item">
-        <span class="info-label">电话</span>
-        <span class="info-value"><a href="tel:+848893332">+84 889 3332</a></span>
-      </li>
-      <li class="info-item">
-        <span class="info-label">邮箱</span>
-        <span class="info-value"><a href="mailto:szbaojie@126.com">szbaojie@126.com</a></span>
-      </li>
-      <li class="info-item">
-        <span class="info-label">微信</span>
-        <span class="info-value">13332988946</span>
-      </li>
-    </ul>
-  </div>
-
-  <div class="card-footer">
-    <div class="qr-section">
-      <img class="qr-code" id="qrCode" alt="扫码打开名片" />
-      <span>扫码在手机上打开</span>
+  <!-- ===== 联系方式 + 双二维码 ===== -->
+  <div class="card">
+    <h2><span class="dot"></span>联系方式</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="info-row">
+          <span class="label">地址</span>
+          <span class="value">越南胡志明市顺交坊平顺区2，13组，T13/17M</span>
+        </div>
+        <div class="info-row">
+          <span class="label">电话</span>
+          <span class="value"><a href="tel:+848893332">+84 889 3332</a></span>
+        </div>
+        <div class="info-row">
+          <span class="label">邮箱</span>
+          <span class="value"><a href="mailto:szbaojie@126.com">szbaojie@126.com</a></span>
+        </div>
+        <div class="info-row">
+          <span class="label">微信</span>
+          <span class="value">13332988946</span>
+        </div>
+      </div>
+      <div class="contact-qrs">
+        <div class="qr-item">
+          <img id="qrWechat" alt="微信扫码添加" />
+          <p>扫码加微信</p>
+        </div>
+        <div class="qr-item">
+          <img id="qrVcard" alt="扫码保存通讯录" />
+          <p>扫码存名片</p>
+        </div>
+      </div>
     </div>
-    <button class="vcard-btn" onclick="saveContact()">保存到通讯录</button>
   </div>
+
+  <!-- ===== 公司简介 ===== -->
+  <div class="card">
+    <h2><span class="dot"></span>公司简介</h2>
+    <p class="intro-text">
+      HONG CHUAN 包装制品有限公司位于越南胡志明市，专注于不干胶标签及特殊材料印刷领域。公司具备丰富的特殊材料加工经验，配备先进印刷设备与专业团队，从原材料到成品出货全流程管控，确保产品稳定性与交期效率，致力于为客户提供高品质印刷包装解决方案。
+    </p>
+  </div>
+
+  <!-- ===== 主营产品 ===== -->
+  <div class="card">
+    <h2><span class="dot"></span>主营产品</h2>
+    <div class="tag-group">
+      <span class="tag highlight">彩色不干胶标签</span>
+      <span class="tag highlight">特殊材料印刷</span>
+      <span class="tag">反光贴纸</span>
+      <span class="tag">PET / PVC 标签</span>
+      <span class="tag">说明书印刷</span>
+      <span class="tag">PVC吊牌</span>
+      <span class="tag">PET保护膜印刷</span>
+      <span class="tag">模切加工产品</span>
+      <span class="tag highlight">定制功能性标签</span>
+    </div>
+  </div>
+
+  <!-- ===== 材料加工能力 ===== -->
+  <div class="card">
+    <h2><span class="dot"></span>特殊材料加工能力</h2>
+    <div class="tag-group">
+      <span class="tag">高粘材料</span>
+      <span class="tag">透明材料</span>
+      <span class="tag">哑银 / 拉丝材料</span>
+      <span class="tag">PET / PP / PVC</span>
+      <span class="tag">易碎纸</span>
+      <span class="tag">反光材料</span>
+      <span class="tag">防水材料</span>
+      <span class="tag">防油材料</span>
+      <span class="tag">耐高温材料</span>
+    </div>
+  </div>
+
+  <!-- ===== 应用领域 ===== -->
+  <div class="card">
+    <h2><span class="dot"></span>应用领域</h2>
+    <div class="tag-group">
+      <span class="tag">电子产品</span>
+      <span class="tag">日化用品</span>
+      <span class="tag">医疗包装</span>
+      <span class="tag">食品标签</span>
+      <span class="tag">工业标识</span>
+      <span class="tag">宠物用品</span>
+      <span class="tag">物流仓储</span>
+    </div>
+  </div>
+
+  <!-- ===== 服务承诺 ===== -->
+  <div class="card commit">
+    <p class="slogan">高品质印刷 + 稳定交付 + 专业服务</p>
+    <p style="font-size:14px;color:#4a5568;margin-top:8px;">一站式标签印刷包装解决方案</p>
+    <button class="vcard-btn" onclick="saveContact()">保存到手机通讯录</button>
+  </div>
+
+  <p class="footer-note">HONG CHUAN PACKAGING PRODUCTS CO., LTD.</p>
 </div>
 
 <script>
 (function() {
-  var url = location.href;
-  var qrImg = document.getElementById('qrCode');
-  qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=' + encodeURIComponent(url);
+  var pageUrl = location.href;
+  document.getElementById('qrWechat').src =
+    'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent('WECHAT:13332988946');
+
+  var vcard = 'BEGIN:VCARD\nVERSION:3.0\nFN:蒋志伟\nORG:HONG CHUAN 包装制品有限公司\nTITLE:总经理/越南负责人\nTEL;TYPE=CELL:+84 889 3332\nEMAIL:szbaojie@126.com\nADR;TYPE=WORK:;;T13/17M, Tổ 13, Khu phố Bình Thuận 2, Phường Thuận Giao;Hồ Chí Minh;;;Việt Nam\nEND:VCARD';
+  document.getElementById('qrVcard').src =
+    'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(vcard);
 })();
 
 function saveContact() {
   var vcard = [
-    'BEGIN:VCARD',
-    'VERSION:3.0',
-    'FN:蒋志伟',
-    'ORG:HONG CHUAN 包装制品有限公司',
-    'TITLE:总经理/越南负责人',
-    'TEL;TYPE=CELL:+84 889 3332',
-    'EMAIL:szbaojie@126.com',
+    'BEGIN:VCARD','VERSION:3.0',
+    'FN:蒋志伟','ORG:HONG CHUAN 包装制品有限公司','TITLE:总经理/越南负责人',
+    'TEL;TYPE=CELL:+84 889 3332','EMAIL:szbaojie@126.com',
     'ADR;TYPE=WORK:;;T13/17M, Tổ 13, Khu phố Bình Thuận 2, Phường Thuận Giao;Hồ Chí Minh;;;Việt Nam',
     'END:VCARD'
   ].join('\n');
