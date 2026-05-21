@@ -253,11 +253,11 @@
       </div>
       <div class="contact-qrs">
         <div class="qr-item">
-          <img id="qrWechat" alt="微信扫码添加" />
+          <img src="4689cf150ad86c97be630e05383c1a03.png" alt="扫码加微信" />
           <p>扫码加微信</p>
         </div>
         <div class="qr-item">
-          <img id="qrVcard" alt="扫码保存通讯录" />
+          <img src="ba01bfdde9ff1b655718bc7d79677396.png" alt="扫码存名片" />
           <p>扫码存名片</p>
         </div>
       </div>
@@ -329,16 +329,6 @@
 </div>
 
 <script>
-(function() {
-  var pageUrl = location.href;
-  document.getElementById('qrWechat').src =
-    'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent('WECHAT:13332988946');
-
-  var vcard = 'BEGIN:VCARD\nVERSION:3.0\nFN:蒋志伟\nORG:HONG CHUAN 包装制品有限公司\nTITLE:总经理/越南负责人\nTEL;TYPE=CELL:+84 889 3332\nEMAIL:szbaojie@126.com\nADR;TYPE=WORK:;;T13/17M, Tổ 13, Khu phố Bình Thuận 2, Phường Thuận Giao;Hồ Chí Minh;;;Việt Nam\nEND:VCARD';
-  document.getElementById('qrVcard').src =
-    'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(vcard);
-})();
-
 function saveContact() {
   var vcard = [
     'BEGIN:VCARD','VERSION:3.0',
