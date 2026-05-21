@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蒋志伟 - HONG CHUAN包装制品有限公司</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: linear-gradient(135deg, #e8f0fe 0%, #d4e4fc 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 40px rgba(0, 80, 160, 0.12);
+    max-width: 640px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .card-header {
+    background: linear-gradient(135deg, #1a5fb4 0%, #3584e4 100%);
+    padding: 40px 44px 36px;
+    color: #fff;
+  }
+
+  .name {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+
+  .title {
+    font-size: 15px;
+    opacity: 0.9;
+    font-weight: 400;
+    letter-spacing: 1px;
+  }
+
+  .card-body {
+    padding: 36px 44px 40px;
+  }
+
+  .company-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a5fb4;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eef3f9;
+  }
+
+  .info-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  .info-label {
+    flex-shrink: 0;
+    width: 48px;
+    color: #8a9bb5;
+    font-size: 13px;
+  }
+
+  .info-value {
+    color: #2c3e50;
+  }
+
+  .info-value a {
+    color: #1a5fb4;
+    text-decoration: none;
+  }
+
+  .info-value a:hover {
+    text-decoration: underline;
+  }
+
+  .card-footer {
+    background: #f8fafd;
+    padding: 16px 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .qr-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: #7a8fa5;
+  }
+
+  .qr-code {
+    width: 80px;
+    height: 80px;
+    background: #fff;
+    border: 2px solid #e8edf4;
+    border-radius: 8px;
+  }
+
+  .vcard-btn {
+    background: #1a5fb4;
+    color: #fff;
+    border: none;
+    padding: 10px 28px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: inherit;
+  }
+
+  .vcard-btn:hover {
+    background: #1557a0;
+  }
+
+  @media (max-width: 480px) {
+    .card-header { padding: 28px 24px 26px; }
+    .card-body { padding: 24px 24px 28px; }
+    .card-footer { padding: 14px 24px; flex-direction: column; align-items: flex-start; }
+    .name { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="card-header">
+    <h1 class="name">蒋志伟</h1>
+    <p class="title">总经理 / 越南负责人</p>
+  </div>
+
+  <div class="card-body">
+    <p class="company-name">HONG CHUAN 包装制品有限公司</p>
+
+    <ul class="info-list">
+      <li class="info-item">
+        <span class="info-label">地址</span>
+        <span class="info-value">T13/17M, Tổ 13, Khu phố Bình Thuận 2,<br>Phường Thuận Giao, Thành phố Hồ Chí Minh, Việt Nam</span>
+      </li>
+      <li class="info-item">
+        <span class="info-label">电话</span>
+        <span class="info-value"><a href="tel:+848893332">+84 889 3332</a></span>
+      </li>
+      <li class="info-item">
+        <span class="info-label">邮箱</span>
+        <span class="info-value"><a href="mailto:szbaojie@126.com">szbaojie@126.com</a></span>
+      </li>
+      <li class="info-item">
+        <span class="info-label">微信</span>
+        <span class="info-value">13332988946</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card-footer">
+    <div class="qr-section">
+      <img class="qr-code" id="qrCode" alt="扫码打开名片" />
+      <span>扫码在手机上打开</span>
+    </div>
+    <button class="vcard-btn" onclick="saveContact()">保存到通讯录</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  var url = location.href;
+  var qrImg = document.getElementById('qrCode');
+  qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=' + encodeURIComponent(url);
+})();
+
+function saveContact() {
+  var vcard = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    'FN:蒋志伟',
+    'ORG:HONG CHUAN 包装制品有限公司',
+    'TITLE:总经理/越南负责人',
+    'TEL;TYPE=CELL:+84 889 3332',
+    'EMAIL:szbaojie@126.com',
+    'ADR;TYPE=WORK:;;T13/17M, Tổ 13, Khu phố Bình Thuận 2, Phường Thuận Giao;Hồ Chí Minh;;;Việt Nam',
+    'END:VCARD'
+  ].join('\n');
+
+  var blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = '蒋志伟.vcf';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>
